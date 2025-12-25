@@ -1,0 +1,112 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+
+html, body {
+    min-height: 100vh;
+    background-color: #f2f3f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #1f2933;
+}
+
+
+.stopwatch {
+    background-color: #ffffff;
+    border-radius: 10px;
+    width: 340px;
+    padding: 28px;
+    border: 1px solid #dcdfe3;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+.stopwatch::before {
+    content: "Stopwatch";
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 18px;
+}
+
+
+.time-display {
+    font-size: 48px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    color: #111827;
+}
+
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+
+.btn {
+    flex: 1;
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 6px;
+    border: 1px solid #cfd3d8;
+    background-color: #f9fafb;
+    color: #111827;
+    cursor: pointer;
+    transition: background 0.2s ease, border 0.2s ease;
+}
+
+
+.btn:hover {
+    background-color: #eef1f4;
+}
+
+
+.btn:active {
+    background-color: #e5e7eb;
+}
+
+
+.btn.start {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn.start:hover {
+    background-color: #1e4fd8;
+}
+
+
+.btn.stop {
+    background-color: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+}
+
+.btn.stop:hover {
+    background-color: #b91c1c;
+}
+
+
+.btn.reset {
+    background-color: #ffffff;
+    color: #374151;
+}
+
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
