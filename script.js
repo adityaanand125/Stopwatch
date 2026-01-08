@@ -1,49 +1,36 @@
-let timerdisplay = document.querySelector('.time-display');
-let buttons = document.querySelectorAll('.btn');
+let time = document.getElementById("time");
+let history = document.getElementById("history");
 
-let start = buttons[0];
-let stop = buttons[1];
-let reset = buttons[2];
+let m=0,s=0,ms=0, timer=null;
 
-let msec = 0;
-let secs = 0;
-let mins = 0;
+document.getElementById("start").onclick = () =>{
+  if(timer) return;
+  timer = setInterval(()=>{
+    ms++;
+    if(ms==100){ms=0; s++}
+    if(s==60){s=0; m++}
+    show();
+  },10);
+}
 
-let timerId = null;
+document.getElementById("stop").onclick = () =>{
+  clearInterval(timer);
+  timer=null;
+  if(m||s||ms) history.innerHTML = `<li>${time.innerText}</li>` + history.innerHTML;
+}
 
-start.addEventListener('click', function () {
-    if (timerId !== null) {
-        clearInterval(timerId);
-    }
-    timerId = setInterval(startTimer, 10);
-});
+document.getElementById("reset").onclick = () =>{
+  clearInterval(timer);
+  timer=null;
+  m=s=ms=0;
+  show();
+  history.innerHTML="";
+}
 
-stop.addEventListener('click', function () {
-    clearInterval(timerId);
-});
+function show(){
+  time.innerText = `${pad(m)} : ${pad(s)} : ${pad(ms)}`;
+}
 
-reset.addEventListener('click', function () {
-    clearInterval(timerId);
-    msec = secs = mins = 0;
-    timerdisplay.innerHTML = '00 : 00 : 00';
-});
-
-function startTimer() {
-    msec++;
-
-    if (msec === 100) {
-        msec = 0;
-        secs++;
-
-        if (secs === 60) {
-            secs = 0;
-            mins++;
-        }
-    }
-
-    let msecString = msec < 10 ? `0${msec}` : msec;
-    let secsString = secs < 10 ? `0${secs}` : secs;
-    let minsString = mins < 10 ? `0${mins}` : mins;
-
-    timerdisplay.innerHTML = `${minsString} : ${secsString} : ${msecString}`;
+function pad(n){
+  return n<10 ? "0"+n : n;
 }
